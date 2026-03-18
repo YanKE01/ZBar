@@ -1,0 +1,53 @@
+idf_component_register(
+    SRCS
+        "zbar/config.c"
+        "zbar/error.c"
+        "zbar/refcnt.c"
+        "zbar/symbol.c"
+        "zbar/image.c"
+        "zbar/scanner.c"
+        "zbar/decoder.c"
+        "zbar/img_scanner.c"
+        "zbar/decoder/ean.c"
+        "zbar/decoder/i25.c"
+        "zbar/decoder/databar.c"
+        "zbar/decoder/codabar.c"
+        "zbar/decoder/code39.c"
+        "zbar/decoder/code93.c"
+        "zbar/decoder/code128.c"
+    INCLUDE_DIRS
+        "include"
+    PRIV_INCLUDE_DIRS
+        "."
+        "zbar"
+    REQUIRES
+)
+
+target_compile_definitions(${COMPONENT_LIB} PRIVATE
+    ENABLE_EAN=1
+    ENABLE_I25=1
+    ENABLE_DATABAR=1
+    ENABLE_CODABAR=1
+    ENABLE_CODE39=1
+    ENABLE_CODE93=1
+    ENABLE_CODE128=1
+    HAVE_INTTYPES_H=1
+    HAVE_STDINT_H=1
+    HAVE_STDLIB_H=1
+    HAVE_STRING_H=1
+    HAVE_STRINGS_H=1
+    HAVE_SYS_TIME_H=1
+    HAVE_SYS_TYPES_H=1
+    HAVE_UINTPTR_T=1
+    HAVE_UNISTD_H=1
+    HAVE_MEMSET=1
+    STDC_HEADERS=1
+    X_DISPLAY_MISSING=1
+)
+
+target_compile_options(${COMPONENT_LIB} PRIVATE
+    -Wno-error=logical-not-parentheses
+    -Wno-error=type-limits
+    -Wno-logical-not-parentheses
+    -Wno-type-limits
+)
